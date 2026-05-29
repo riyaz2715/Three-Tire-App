@@ -44,7 +44,7 @@ function App() {
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>🎓 Student Manager System</h1>
+      <h1 style={styles.title}>🎓 Student Manager System 1</h1>
 
       {/* FORM CARD */}
       <div style={styles.card}>
