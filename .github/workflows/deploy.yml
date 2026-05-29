@@ -1,0 +1,39 @@
+name: Deploy to kind
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Backend Image
+        run: |
+          docker build -t backend:latest .
+
+      - name: Build Frontend Image
+        run: |
+          docker build -t frontend:latest ./student-frontend
+
+      - name: Load Backend Image into kind
+        run: |
+          kind load docker-image backend:latest --name local-cluster
+
+      - name: Load Frontend Image into kind
+        run: |
+          kind load docker-image frontend:latest --name local-cluster
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f k8s/
+
+      - name: Restart Deployments
+        run: |
+          kubectl rollout restart deployment backend
+          kubectl rollout restart deployment frontend
